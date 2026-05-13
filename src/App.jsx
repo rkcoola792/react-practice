@@ -1,13 +1,47 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from "react";
+import SearchSuggestion from "./components/SearchSuggestion";
+import InfiniteScroll from "./components/InfiniteScroll";
+
+const topics = [
+  { id: "search", label: "Search Suggestions", component: <SearchSuggestion /> },
+  { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
+];
 
 function App() {
+  const [active, setActive] = useState(null);
 
   return (
-  <div className='text-5xl'>Hello</div>
-  )
+    <div className="min-h-screen bg-white">
+      <nav className="flex gap-1 border-b border-gray-200 px-4 pt-4">
+        {topics.map((topic) => (
+          <button
+            key={topic.id}
+            onClick={() => setActive(active === topic.id ? null : topic.id)}
+            className={`px-5 py-2 rounded-t-lg text-sm font-medium transition-colors ${
+              active === topic.id
+                ? "bg-blue-600 text-white"
+                : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
+          >
+            {topic.label}
+          </button>
+        ))}
+      </nav>
+
+      <main>
+        {topics.map((topic) =>
+          active === topic.id ? (
+            <div key={topic.id}>{topic.component}</div>
+          ) : null
+        )}
+        {active === null && (
+          <p className="text-center text-gray-400 mt-20 text-sm">
+            Click a topic above to get started.
+          </p>
+        )}
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
