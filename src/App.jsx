@@ -1,10 +1,11 @@
 import { useState } from "react";
 import SearchSuggestion from "./components/SearchSuggestion";
 import InfiniteScroll from "./components/InfiniteScroll";
-
+import ToDo from "./components/ToDo";
 const topics = [
   { id: "search", label: "Search Suggestions", component: <SearchSuggestion /> },
   { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
+  { id: "toDo", label: "To DO", component: <ToDo /> },
 ];
 
 function App() {

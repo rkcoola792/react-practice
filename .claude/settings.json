@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Rajeev/AppData/Roaming/Code/User/**)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Rajeev\\AppData\\Roaming\\Code\\User"
+    ]
+  }
+}
