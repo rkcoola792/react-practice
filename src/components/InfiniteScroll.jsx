@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import ShimmerUi from "./shimmerUi"
 
 const LIMIT = 10;
 
@@ -44,7 +45,7 @@ export default function InfiniteScroll() {
         </div>
       ))}
       {loading && (
-        <div className="col-span-full text-center text-gray-400 py-4">Loading...</div>
+        <ShimmerUi></ShimmerUi>
       )}
     </div>
   );

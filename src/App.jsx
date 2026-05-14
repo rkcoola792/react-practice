@@ -1,11 +1,17 @@
 import { useState } from "react";
 import SearchSuggestion from "./components/SearchSuggestion";
 import InfiniteScroll from "./components/InfiniteScroll";
+import Event from "./components/eventDelegation";
+import Timer from "./components/timer";
 import ToDo from "./components/ToDo";
+import Shimmer from "./components/simmer";
 const topics = [
   { id: "search", label: "Search Suggestions", component: <SearchSuggestion /> },
   { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
   { id: "toDo", label: "To DO", component: <ToDo /> },
+  { id: "event", label: "Event Delegation", component: <Event /> },
+  { id: "timer", label: "Timer", component: <Timer /> },
+  { id: "shimmer", label: "Shimmer", component: <Shimmer /> },
 ];
 
 function App() {
