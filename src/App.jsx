@@ -5,6 +5,7 @@ import Event from "./components/eventDelegation";
 import Timer from "./components/timer";
 import ToDo from "./components/ToDo";
 import Shimmer from "./components/simmer";
+import Accordion from "./components/accordian";
 const topics = [
   { id: "search", label: "Search Suggestions", component: <SearchSuggestion /> },
   { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
@@ -12,6 +13,7 @@ const topics = [
   { id: "event", label: "Event Delegation", component: <Event /> },
   { id: "timer", label: "Timer", component: <Timer /> },
   { id: "shimmer", label: "Shimmer", component: <Shimmer /> },
+  { id: "accordion", label: "Accordion", component: <Accordion /> },
 ];
 
 function App() {
