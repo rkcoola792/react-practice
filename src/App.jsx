@@ -6,14 +6,22 @@ import Timer from "./components/timer";
 import ToDo from "./components/ToDo";
 import Shimmer from "./components/simmer";
 import Accordion from "./components/accordian";
+import Random from "./components/Random";
+import Comments from "./components/nestedComments";
 const topics = [
-  { id: "search", label: "Search Suggestions", component: <SearchSuggestion /> },
+  {
+    id: "search",
+    label: "Search Suggestions",
+    component: <SearchSuggestion />,
+  },
   { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
   { id: "toDo", label: "To DO", component: <ToDo /> },
   { id: "event", label: "Event Delegation", component: <Event /> },
   { id: "timer", label: "Timer", component: <Timer /> },
   { id: "shimmer", label: "Shimmer", component: <Shimmer /> },
   { id: "accordion", label: "Accordion", component: <Accordion /> },
+  { id: "random", label: "Random", component: <Random /> },
+  { id: "comments", label: "Comments", component: <Comments /> },
 ];
 
 function App() {
@@ -41,7 +49,7 @@ function App() {
         {topics.map((topic) =>
           active === topic.id ? (
             <div key={topic.id}>{topic.component}</div>
-          ) : null
+          ) : null,
         )}
         {active === null && (
           <p className="text-center text-gray-400 mt-20 text-sm">
