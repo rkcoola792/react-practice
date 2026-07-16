@@ -1,6 +1,6 @@
 export default function CommentBox({ comment }) {
   return (
-    <div className="ml-4">
+    <div className="ml-4 border-l">
       <div className="flex gap-2 p-2">
         <img
           src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaAsJaTD22xdCgfrjTCJzLQmODiZ-tYaXisA&s"

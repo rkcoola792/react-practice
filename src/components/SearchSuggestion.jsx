@@ -1,15 +1,24 @@
 import { useState, useEffect, useRef } from "react";
+import { useSelector } from "react-redux";
 
 export default function SearchSuggestion() {
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState([]);
   const cache = useRef({});
-
+  const count = useSelector((store) => store.counter.value);
   const search = async (q) => {
-    if (!q) { setSuggestions([]); return; }
-    if (cache.current[q]) { setSuggestions(cache.current[q]); return; }
+    if (!q) {
+      setSuggestions([]);
+      return;
+    }
+    if (cache.current[q]) {
+      setSuggestions(cache.current[q]);
+      return;
+    }
     try {
-      const res = await fetch(`https://www.google.com/complete/search?q=${q}&client=firefox`);
+      const res = await fetch(
+        `https://www.google.com/complete/search?q=${q}&client=firefox`,
+      );
       const json = await res.json();
       cache.current[q] = json[1];
       setSuggestions(json[1]);
@@ -25,6 +34,7 @@ export default function SearchSuggestion() {
 
   return (
     <div className="p-6 max-w-md">
+      <div>Count : {count  }</div>
       <div className="relative">
         <input
           value={query}
@@ -37,7 +47,10 @@ export default function SearchSuggestion() {
             {suggestions.map((item, i) => (
               <div
                 key={i}
-                onClick={() => { setQuery(item); setSuggestions([]); }}
+                onClick={() => {
+                  setQuery(item);
+                  setSuggestions([]);
+                }}
                 className="px-4 py-2 hover:bg-gray-100 cursor-pointer text-sm"
               >
                 {item}

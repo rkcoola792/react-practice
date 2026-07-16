@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import ShimmerUi from "./shimmerUi"
+import ShimmerUi from "./shimmerUi";
 
 const LIMIT = 10;
 
@@ -11,7 +11,9 @@ export default function InfiniteScroll() {
     if (loading) return;
     setLoading(true);
     try {
-      const res = await fetch(`https://dummyjson.com/posts?limit=${LIMIT}&skip=${posts.length}`);
+      const res = await fetch(
+        `https://dummyjson.com/posts?limit=${LIMIT}&skip=${posts.length}`,
+      );
       const json = await res.json();
       setPosts((prev) => [...prev, ...json.posts]);
     } catch (err) {
@@ -22,7 +24,10 @@ export default function InfiniteScroll() {
   }, [posts.length, loading]);
 
   const handleScroll = useCallback(() => {
-    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 100) {
+    if (
+      window.scroll + window.innerHeight >=
+      document.body.scrollHeight - 100
+    ) {
       fetchPosts();
     }
   }, [fetchPosts]);
@@ -44,9 +49,7 @@ export default function InfiniteScroll() {
           <p className="text-sm text-gray-600 mt-2 line-clamp-3">{post.body}</p>
         </div>
       ))}
-      {loading && (
-        <ShimmerUi></ShimmerUi>
-      )}
+      {loading && <ShimmerUi></ShimmerUi>}
     </div>
   );
 }

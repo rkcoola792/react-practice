@@ -8,6 +8,9 @@ import Shimmer from "./components/simmer";
 import Accordion from "./components/accordian";
 import Random from "./components/Random";
 import Comments from "./components/nestedComments";
+import Counter from "./components/redux";
+import FileExplorer from "./components/fileExplorer";
+import CommaSeparator from "./components/commaSeparator"
 const topics = [
   {
     id: "search",
@@ -22,6 +25,9 @@ const topics = [
   { id: "accordion", label: "Accordion", component: <Accordion /> },
   { id: "random", label: "Random", component: <Random /> },
   { id: "comments", label: "Comments", component: <Comments /> },
+  { id: "redux", label: "Redux", component: <Counter /> },
+  { id: "file-explorer", label: "file-explorer", component: <FileExplorer /> },
+  { id: "comma-separator", label: "comma-separator", component: <CommaSeparator /> },
 ];
 
 function App() {
