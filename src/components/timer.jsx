@@ -1,55 +1,54 @@
-import { react, useState, useEffect } from "react";
+import { useEffect, useState } from 'react';
+import './App.css';
 
-export default function Timer() {
+function Timer() {
   const [count, setCount] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
-  const handleStart = () => {
-    setIsRunning(true);
-  };
 
   const handleStop = () => {
     setIsRunning(false);
+  };
+  const handleStart = () => {
+    setIsRunning(true);
   };
   const handleReset = () => {
     setIsRunning(false);
     setCount(0);
   };
-
   useEffect(() => {
     let timer;
     if (isRunning) {
       timer = setInterval(() => {
-        setCount((prev) => prev + 1);
+        setCount((prev) => {
+          if (prev <= 1) {
+            clearInterval(timer);
+            setIsRunning(false);
+            alert(0);
+            return 0;
+          }
+          return prev - 1;
+        });
       }, 1000);
     }
 
     return () => clearInterval(timer);
   }, [isRunning]);
-
   return (
-    <div className="flex flex-col gap-4 items-center justify-center mx-auto my-20 ">
-      <p className="text-2xl">Timer</p>
-      <div className="text-xl">{count}</div>
-      <div className="flex gap-3">
-        <button
-          className="border border-gray-200 rounded-lg flex items-center justify-center p-2 cursor-pointer"
-          onClick={handleStart}
-        >
-          Start
-        </button>
-        <button
-          className="border border-gray-200 rounded-lg flex items-center justify-center p-2 cursor-pointer"
-          onClick={handleStop}
-        >
-          Stop
-        </button>
-        <button
-          className="border border-gray-200 rounded-lg flex items-center justify-center p-2 cursor-pointer"
-          onClick={handleReset}
-        >
-          Reset
-        </button>
+    <div className="">
+      <h1>Timer</h1>
+      <input
+        placeholder="enter time in second"
+        onChange={(e) => setCount(e.target.value)}
+        value={count}
+      />
+      <div className="mt-4">
+        <button onClick={handleStart}>Start</button>
+        <button onClick={handleStop}>Stop</button>
+        <button onClick={handleReset}>Pause</button>
       </div>
+      {count}
     </div>
   );
 }
+
+export default Timer;

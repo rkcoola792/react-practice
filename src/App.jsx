@@ -11,6 +11,7 @@ import Comments from "./components/nestedComments";
 import Counter from "./components/redux";
 import FileExplorer from "./components/fileExplorer";
 import CommaSeparator from "./components/commaSeparator"
+import Practice from "./components/practice"
 const topics = [
   {
     id: "search",
@@ -28,6 +29,7 @@ const topics = [
   { id: "redux", label: "Redux", component: <Counter /> },
   { id: "file-explorer", label: "file-explorer", component: <FileExplorer /> },
   { id: "comma-separator", label: "comma-separator", component: <CommaSeparator /> },
+  { id: "Practice", label: "practice", component: <Practice /> },
 ];
 
 function App() {
