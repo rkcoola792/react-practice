@@ -10,8 +10,11 @@ import Random from "./components/Random";
 import Comments from "./components/nestedComments";
 import Counter from "./components/redux";
 import FileExplorer from "./components/fileExplorer";
-import CommaSeparator from "./components/commaSeparator"
-import Practice from "./components/practice"
+import CommaSeparator from "./components/commaSeparator";
+import Practice from "./components/practice";
+import Table from "./components/dataTable";
+import Form from "./components/Form";
+import Modal from "./components/modal";
 const topics = [
   {
     id: "search",
@@ -19,17 +22,20 @@ const topics = [
     component: <SearchSuggestion />,
   },
   { id: "scroll", label: "Infinite Scroll", component: <InfiniteScroll /> },
-  { id: "toDo", label: "To DO", component: <ToDo /> },
-  { id: "event", label: "Event Delegation", component: <Event /> },
-  { id: "timer", label: "Timer", component: <Timer /> },
-  { id: "shimmer", label: "Shimmer", component: <Shimmer /> },
+  // { id: "toDo", label: "To DO", component: <ToDo /> },
+  // { id: "event", label: "Event Delegation", component: <Event /> },
+  // { id: "timer", label: "Timer", component: <Timer /> },
+  // { id: "shimmer", label: "Shimmer", component: <Shimmer /> },
   { id: "accordion", label: "Accordion", component: <Accordion /> },
-  { id: "random", label: "Random", component: <Random /> },
+  // { id: "random", label: "Random", component: <Random /> },
   { id: "comments", label: "Comments", component: <Comments /> },
-  { id: "redux", label: "Redux", component: <Counter /> },
+  // { id: "redux", label: "Redux", component: <Counter /> },
   { id: "file-explorer", label: "file-explorer", component: <FileExplorer /> },
-  { id: "comma-separator", label: "comma-separator", component: <CommaSeparator /> },
-  { id: "Practice", label: "practice", component: <Practice /> },
+  // { id: "comma-separator", label: "comma-separator", component: <CommaSeparator /> },
+  // { id: "Practice", label: "practice", component: <Practice /> },
+  { id: "table", label: "table", component: <Table /> },
+  { id: "form", label: "form", component: <Form /> },
+  { id: "Modal", label: "Modal", component: <Modal /> },
 ];
 
 function App() {

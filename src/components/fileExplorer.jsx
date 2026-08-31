@@ -116,19 +116,18 @@ export default function FileExplorer() {
   ];
 
   const List = ({ data }) => {
-    const [isFolderOpen, setIsFolderOpen] = useState({
-      name: "",
-      isOpen: "false",
-    });
+    const [openFolder, setIsOpenFolder] = useState(false);
     return (
       <div className="ml-3">
         <div>
-          {data.isFolder && <span>-</span>}
+          {data.isFolder && (
+            <span onClick={() => setIsOpenFolder((prev) => !prev)}>
+              {openFolder ? "-" : "+"}
+            </span>
+          )}
           <span>{data.name}</span>
         </div>
-        {data?.children?.map((node) => (
-          <List data={node}></List>
-        ))}
+        {openFolder && data?.children?.map((node) => <List data={node}></List>)}
       </div>
     );
   };

@@ -8,6 +8,7 @@ export default function InfiniteScroll() {
   const [loading, setLoading] = useState(false);
 
   const fetchPosts = useCallback(async () => {
+    // to avoaid duplicate calls as when you are on the bottom event can trigger mutiple handscroll event
     if (loading) return;
     setLoading(true);
     try {
@@ -25,7 +26,7 @@ export default function InfiniteScroll() {
 
   const handleScroll = useCallback(() => {
     if (
-      window.scroll + window.innerHeight >=
+      window.scrollY + window.innerHeight >=
       document.body.scrollHeight - 100
     ) {
       fetchPosts();
